@@ -7,3 +7,5 @@ JWT_KEY| HMAC key for JWT encoding | Always applicable, but must set in producti
 DB_NAME| PG database name | production
 DB_USER| PG username | production
 DB_PASSWORD| PG username password | production
+VERIFICATION_TOKEN_STR_MAX_LENGTH | Max length of the email verification token (used in query param) default is 30| All
+PASS_RESET_TOKEN_STR_MAX_LENGTH | Max length of the password reset token (used in query param) default is 30| All
