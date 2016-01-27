@@ -9,3 +9,7 @@ DB_USER| PG username | production
 DB_PASSWORD| PG username password | production
 VERIFICATION_TOKEN_STR_MAX_LENGTH | Max length of the email verification token (used in query param) default is 30| All
 PASS_RESET_TOKEN_STR_MAX_LENGTH | Max length of the password reset token (used in query param) default is 30| All
+SMTP_ADDRESS| SMTP server address| Development, production
+SMTP_PORT| SMTP server port| Development, production
+SMTP_USERNAME| SMTP user name| Development, production
+SMTP_PASSWORD| SMTP password| Development, production
