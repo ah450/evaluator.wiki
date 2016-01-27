@@ -1,3 +1,3 @@
 Requires sandbox command
 
-`dnf install selinux-policy-sandbox`
+`dnf install selinux-policy-sandbox policycoreutils-sandbox`
