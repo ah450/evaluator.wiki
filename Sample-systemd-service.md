@@ -31,7 +31,7 @@ Requires=redis.serive
 
 [Service]
 WorkingDirectory=<working directory>
-ExecStart=<path/to/rbenv>/shims/bundle exec sidekiq start -C evaluator.yml
+ExecStart=<path/to/rbenv>/shims/bundle exec sidekiq -q mailers -q default -L sidekiq.log
 User=<user>
 Group=<group>
 
