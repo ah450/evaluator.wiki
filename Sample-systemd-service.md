@@ -27,7 +27,7 @@ WantedBy=default.target
 [Unit]
 Description=Evaluator sidekiq instances
 After=network.target redis.service
-Requires=redis.serive
+Requires=redis.service
 
 [Service]
 WorkingDirectory=<working directory>
