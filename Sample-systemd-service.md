@@ -5,6 +5,7 @@ Don't forget to replace content of angle brackets
 [Unit]
 Description=Evaluator thin instances
 After=network.target sidekiq.service
+Requires=sidekiq.service
 
 [Service]
 WorkingDirectory=<working directory>
@@ -26,6 +27,7 @@ WantedBy=default.target
 [Unit]
 Description=Evaluator sidekiq instances
 After=network.target redis.service
+Requires=redis.serive
 
 [Service]
 WorkingDirectory=<working directory>
