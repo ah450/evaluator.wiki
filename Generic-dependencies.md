@@ -4,5 +4,5 @@
 `dnf groupinstall "Development Tools" "Development Libraries"`
 
 
-`dnf install postgresql-server postgresql-contrib nginx node npm`
+`dnf install postgresql-server postgresql-contrib nginx node npm redis`
 
