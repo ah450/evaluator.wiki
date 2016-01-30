@@ -4,8 +4,8 @@ Don't forget to replace content of angle brackets
 ```
 [Unit]
 Description=Evaluator thin instances
-After=network.target sidekiq.service redis.service
-Requires=sidekiq.service redis.service
+After=network.target sidekiq.service redis.service postgresql.service
+Requires=sidekiq.service redis.service postgresql.service
 
 [Service]
 WorkingDirectory=<working directory>
@@ -26,8 +26,8 @@ WantedBy=default.target
 ```
 [Unit]
 Description=Evaluator sidekiq instances
-After=network.target redis.service
-Requires=redis.service
+After=network.target redis.service postgresql.service
+Requires=redis.service postgresql.service
 
 [Service]
 WorkingDirectory=<working directory>
