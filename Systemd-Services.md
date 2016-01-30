@@ -4,8 +4,8 @@ Don't forget to replace content of angle brackets
 ```
 [Unit]
 Description=Evaluator thin instances
-After=network.target sidekiq.service
-Requires=sidekiq.service
+After=network.target sidekiq.service redis.service
+Requires=sidekiq.service redis.service
 
 [Service]
 WorkingDirectory=<working directory>
