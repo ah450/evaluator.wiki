@@ -12,6 +12,16 @@ events {
 
 
 http {
+
+map $http_upgrade $connection_upgrade {
+
+    default upgrade;
+
+    '' close;
+
+}
+
+
         log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
                       '$status $body_bytes_sent "$http_referer" '
                       '"$http_user_agent" "$http_x_forwarded_for"';
@@ -42,6 +52,10 @@ http {
       server 127.0.0.1:<port2>;
       server 127.0.0.1:<port3>;
     }
+     upstream hooks {
+        server 127.0.0.1:<port>;
+     }
+
 
         server {
                 listen 80;
@@ -53,16 +67,27 @@ http {
                     proxy_set_header X-Real-IP $remote_addr;
                     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
                 }
+  
+             location /hooks {
+                        proxy_pass http://hooks/;
+                        proxy_set_header X-Real-IP $remote_addr;
+                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                        proxy_set_header Host $host;
+                }
 
-                location /faye/ {
-                    proxy_pass http://api;
-                    proxy_set_header Host $host;
+
+
+                location /faye {
+                    proxy_pass http://api/faye;
                     proxy_set_header X-Real-IP $remote_addr;
                     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                    proxy_set_header X-Forwarded-Proto $scheme;
                     proxy_http_version 1.1;
                     proxy_set_header Upgrade $http_upgrade;
-                    proxy_set_header Connection "upgrade";
+                    proxy_set_header Connection $connection_upgrade;
+                    proxy_redirect off;
                 }
+
 
                 location / {
                         root <server/root>;
