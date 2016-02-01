@@ -40,3 +40,17 @@ nohup bundle exec sidekiq -q default -q mailers -L </absolute/path/to/evaluator/
 eof
 ~               
 ```
+
+
+Hook config.json
+```json
+{
+        "ah450/evaluator": {
+                "secret": "<gh hook secret>",
+                "pre_pull_script": "scripts/evaluator/pre_pull.sh",
+                "pull_script": "scripts/evaluator/pull.sh",
+                "post_pull_script": "scripts/evaluator/post_pull.sh"
+        }
+}
+
+```
