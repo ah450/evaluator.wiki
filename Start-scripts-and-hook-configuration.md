@@ -49,7 +49,8 @@ Hook config.json
                 "secret": "<gh hook secret>",
                 "pre_pull_script": "scripts/evaluator/pre_pull.sh",
                 "pull_script": "scripts/evaluator/pull.sh",
-                "post_pull_script": "scripts/evaluator/post_pull.sh"
+                "post_pull_script": "scripts/evaluator/post_pull.sh",
+                "ref": "refs/heads/master"
         }
 }
 
