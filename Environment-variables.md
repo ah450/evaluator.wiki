@@ -13,3 +13,4 @@ SMTP_ADDRESS| SMTP server address| Development, production
 SMTP_PORT| SMTP server port| Development, production
 SMTP_USERNAME| SMTP user name| Development, production
 SMTP_PASSWORD| SMTP password| Development, production
+TRAVIS | If defined, signals that the application is running in travis CI environment.| Always applicable, stupid to set in production
