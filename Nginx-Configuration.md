@@ -56,9 +56,26 @@ map $http_upgrade $connection_upgrade {
         server 127.0.0.1:<port>;
      }
 
+       server {
+               listen 80;
+               server_name evaluator.in www.evaluator.in;
+               return 301 https://$host$request_uri;
+      }
+
+
 
         server {
-                listen 80;
+                listen 443 ssl;
+                server_name evaluator.in www.evaluator.in;
+                ssl_certificate /etc/letsencrypt/live/evaluator.in/fullchain.pem;
+                ssl_certificate_key /etc/letsencrypt/live/evaluator.in/privkey.pem;
+                ssl_protocols TLSv1.1 TLSv1.2;
+                ssl_session_cache   shared:SSL:20m;
+                ssl_session_timeout 10m;
+                ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-DSS-AES128-GCM-SHA256:kEDH+AESGCM:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES128-SHA:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA:ECDHE-ECDSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA:DHE-DSS-AES128-SHA256:DHE-RSA-AES256-SHA256:DHE-DSS-AES256-SHA:DHE-RSA-AES256-SHA:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!3DES:!MD5:!PSK';
+                ssl_prefer_server_ciphers on;
+                reset_timedout_connection on;
+
 
 
                 location /api/ {
